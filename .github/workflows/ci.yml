@@ -1,0 +1,23 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install
+        # Stub mode needs no API keys and no model downloads: only langgraph +
+        # pydantic + test tooling. The live-parity script uses committed recorded
+        # decisions, so CI never makes a network call to a model provider.
+        run: pip install langgraph pydantic pytest ruff
+      - name: Ruff
+        run: ruff check langgraph_port scripts tests conftest.py
+      - name: Pytest (stub mode)
+        run: pytest -q

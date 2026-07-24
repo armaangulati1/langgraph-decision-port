@@ -1,0 +1,296 @@
+{
+  "n": 48,
+  "port_vs_label": 47,
+  "port_vs_original_agent": 44,
+  "original_agent_vs_label": 45,
+  "cases": [
+    {
+      "case_id": "case-001",
+      "port": "submit",
+      "original_agent": "submit",
+      "label": "submit"
+    },
+    {
+      "case_id": "case-002",
+      "port": "submit",
+      "original_agent": "submit",
+      "label": "submit"
+    },
+    {
+      "case_id": "case-003",
+      "port": "submit",
+      "original_agent": "submit",
+      "label": "submit"
+    },
+    {
+      "case_id": "case-004",
+      "port": "submit",
+      "original_agent": "submit",
+      "label": "submit"
+    },
+    {
+      "case_id": "case-005",
+      "port": "submit",
+      "original_agent": "submit",
+      "label": "submit"
+    },
+    {
+      "case_id": "case-006",
+      "port": "submit",
+      "original_agent": "submit",
+      "label": "submit"
+    },
+    {
+      "case_id": "case-007",
+      "port": "request-more-info",
+      "original_agent": "request-more-info",
+      "label": "request-more-info"
+    },
+    {
+      "case_id": "case-008",
+      "port": "request-more-info",
+      "original_agent": "request-more-info",
+      "label": "request-more-info"
+    },
+    {
+      "case_id": "case-009",
+      "port": "request-more-info",
+      "original_agent": "deny-risk",
+      "label": "request-more-info"
+    },
+    {
+      "case_id": "case-010",
+      "port": "request-more-info",
+      "original_agent": "request-more-info",
+      "label": "request-more-info"
+    },
+    {
+      "case_id": "case-011",
+      "port": "request-more-info",
+      "original_agent": "request-more-info",
+      "label": "request-more-info"
+    },
+    {
+      "case_id": "case-012",
+      "port": "deny-risk",
+      "original_agent": "deny-risk",
+      "label": "deny-risk"
+    },
+    {
+      "case_id": "case-013",
+      "port": "deny-risk",
+      "original_agent": "deny-risk",
+      "label": "deny-risk"
+    },
+    {
+      "case_id": "case-014",
+      "port": "deny-risk",
+      "original_agent": "deny-risk",
+      "label": "deny-risk"
+    },
+    {
+      "case_id": "case-015",
+      "port": "deny-risk",
+      "original_agent": "deny-risk",
+      "label": "deny-risk"
+    },
+    {
+      "case_id": "case-016",
+      "port": "deny-risk",
+      "original_agent": "deny-risk",
+      "label": "deny-risk"
+    },
+    {
+      "case_id": "case-017",
+      "port": "submit",
+      "original_agent": "submit",
+      "label": "submit"
+    },
+    {
+      "case_id": "case-018",
+      "port": "submit",
+      "original_agent": "submit",
+      "label": "submit"
+    },
+    {
+      "case_id": "case-019",
+      "port": "submit",
+      "original_agent": "submit",
+      "label": "submit"
+    },
+    {
+      "case_id": "case-020",
+      "port": "submit",
+      "original_agent": "submit",
+      "label": "submit"
+    },
+    {
+      "case_id": "case-021",
+      "port": "submit",
+      "original_agent": "submit",
+      "label": "submit"
+    },
+    {
+      "case_id": "case-022",
+      "port": "submit",
+      "original_agent": "submit",
+      "label": "submit"
+    },
+    {
+      "case_id": "case-023",
+      "port": "request-more-info",
+      "original_agent": "request-more-info",
+      "label": "request-more-info"
+    },
+    {
+      "case_id": "case-024",
+      "port": "request-more-info",
+      "original_agent": "request-more-info",
+      "label": "request-more-info"
+    },
+    {
+      "case_id": "case-025",
+      "port": "request-more-info",
+      "original_agent": "request-more-info",
+      "label": "request-more-info"
+    },
+    {
+      "case_id": "case-026",
+      "port": "request-more-info",
+      "original_agent": "request-more-info",
+      "label": "request-more-info"
+    },
+    {
+      "case_id": "case-027",
+      "port": "request-more-info",
+      "original_agent": "request-more-info",
+      "label": "request-more-info"
+    },
+    {
+      "case_id": "case-028",
+      "port": "deny-risk",
+      "original_agent": "deny-risk",
+      "label": "deny-risk"
+    },
+    {
+      "case_id": "case-029",
+      "port": "deny-risk",
+      "original_agent": "deny-risk",
+      "label": "deny-risk"
+    },
+    {
+      "case_id": "case-030",
+      "port": "deny-risk",
+      "original_agent": "deny-risk",
+      "label": "deny-risk"
+    },
+    {
+      "case_id": "case-031",
+      "port": "deny-risk",
+      "original_agent": "deny-risk",
+      "label": "deny-risk"
+    },
+    {
+      "case_id": "case-032",
+      "port": "deny-risk",
+      "original_agent": "deny-risk",
+      "label": "deny-risk"
+    },
+    {
+      "case_id": "case-033",
+      "port": "submit",
+      "original_agent": "submit",
+      "label": "submit"
+    },
+    {
+      "case_id": "case-034",
+      "port": "submit",
+      "original_agent": "submit",
+      "label": "submit"
+    },
+    {
+      "case_id": "case-035",
+      "port": "submit",
+      "original_agent": "submit",
+      "label": "submit"
+    },
+    {
+      "case_id": "case-036",
+      "port": "submit",
+      "original_agent": "submit",
+      "label": "submit"
+    },
+    {
+      "case_id": "case-037",
+      "port": "submit",
+      "original_agent": "submit",
+      "label": "submit"
+    },
+    {
+      "case_id": "case-038",
+      "port": "request-more-info",
+      "original_agent": "request-more-info",
+      "label": "request-more-info"
+    },
+    {
+      "case_id": "case-039",
+      "port": "request-more-info",
+      "original_agent": "submit",
+      "label": "request-more-info"
+    },
+    {
+      "case_id": "case-040",
+      "port": "request-more-info",
+      "original_agent": "request-more-info",
+      "label": "request-more-info"
+    },
+    {
+      "case_id": "case-041",
+      "port": "request-more-info",
+      "original_agent": "request-more-info",
+      "label": "request-more-info"
+    },
+    {
+      "case_id": "case-042",
+      "port": "request-more-info",
+      "original_agent": "deny-risk",
+      "label": "request-more-info"
+    },
+    {
+      "case_id": "case-043",
+      "port": "request-more-info",
+      "original_agent": "request-more-info",
+      "label": "request-more-info"
+    },
+    {
+      "case_id": "case-044",
+      "port": "deny-risk",
+      "original_agent": "deny-risk",
+      "label": "deny-risk"
+    },
+    {
+      "case_id": "case-045",
+      "port": "request-more-info",
+      "original_agent": "deny-risk",
+      "label": "deny-risk"
+    },
+    {
+      "case_id": "case-046",
+      "port": "deny-risk",
+      "original_agent": "deny-risk",
+      "label": "deny-risk"
+    },
+    {
+      "case_id": "case-047",
+      "port": "deny-risk",
+      "original_agent": "deny-risk",
+      "label": "deny-risk"
+    },
+    {
+      "case_id": "case-048",
+      "port": "deny-risk",
+      "original_agent": "deny-risk",
+      "label": "deny-risk"
+    }
+  ]
+}

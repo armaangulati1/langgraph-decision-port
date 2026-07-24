@@ -1,0 +1,194 @@
+{
+  "case-001": {
+    "action": "submit",
+    "split": "locked_test"
+  },
+  "case-002": {
+    "action": "submit",
+    "split": "dev"
+  },
+  "case-003": {
+    "action": "submit",
+    "split": "dev"
+  },
+  "case-004": {
+    "action": "submit",
+    "split": "locked_test"
+  },
+  "case-005": {
+    "action": "submit",
+    "split": "dev"
+  },
+  "case-006": {
+    "action": "submit",
+    "split": "dev"
+  },
+  "case-007": {
+    "action": "request-more-info",
+    "split": "locked_test"
+  },
+  "case-008": {
+    "action": "request-more-info",
+    "split": "dev"
+  },
+  "case-009": {
+    "action": "deny-risk",
+    "split": "dev"
+  },
+  "case-010": {
+    "action": "request-more-info",
+    "split": "dev"
+  },
+  "case-011": {
+    "action": "request-more-info",
+    "split": "locked_test"
+  },
+  "case-012": {
+    "action": "deny-risk",
+    "split": "locked_test"
+  },
+  "case-013": {
+    "action": "deny-risk",
+    "split": "dev"
+  },
+  "case-014": {
+    "action": "deny-risk",
+    "split": "dev"
+  },
+  "case-015": {
+    "action": "deny-risk",
+    "split": "dev"
+  },
+  "case-016": {
+    "action": "deny-risk",
+    "split": "locked_test"
+  },
+  "case-017": {
+    "action": "submit",
+    "split": "locked_test"
+  },
+  "case-018": {
+    "action": "submit",
+    "split": "dev"
+  },
+  "case-019": {
+    "action": "submit",
+    "split": "dev"
+  },
+  "case-020": {
+    "action": "submit",
+    "split": "dev"
+  },
+  "case-021": {
+    "action": "submit",
+    "split": "locked_test"
+  },
+  "case-022": {
+    "action": "submit",
+    "split": "dev"
+  },
+  "case-023": {
+    "action": "request-more-info",
+    "split": "dev"
+  },
+  "case-024": {
+    "action": "request-more-info",
+    "split": "dev"
+  },
+  "case-025": {
+    "action": "request-more-info",
+    "split": "dev"
+  },
+  "case-026": {
+    "action": "request-more-info",
+    "split": "locked_test"
+  },
+  "case-027": {
+    "action": "request-more-info",
+    "split": "dev"
+  },
+  "case-028": {
+    "action": "deny-risk",
+    "split": "dev"
+  },
+  "case-029": {
+    "action": "deny-risk",
+    "split": "dev"
+  },
+  "case-030": {
+    "action": "deny-risk",
+    "split": "locked_test"
+  },
+  "case-031": {
+    "action": "deny-risk",
+    "split": "dev"
+  },
+  "case-032": {
+    "action": "deny-risk",
+    "split": "dev"
+  },
+  "case-033": {
+    "action": "submit",
+    "split": "dev"
+  },
+  "case-034": {
+    "action": "submit",
+    "split": "locked_test"
+  },
+  "case-035": {
+    "action": "submit",
+    "split": "dev"
+  },
+  "case-036": {
+    "action": "submit",
+    "split": "dev"
+  },
+  "case-037": {
+    "action": "submit",
+    "split": "locked_test"
+  },
+  "case-038": {
+    "action": "request-more-info",
+    "split": "dev"
+  },
+  "case-039": {
+    "action": "submit",
+    "split": "locked_test"
+  },
+  "case-040": {
+    "action": "request-more-info",
+    "split": "dev"
+  },
+  "case-041": {
+    "action": "request-more-info",
+    "split": "dev"
+  },
+  "case-042": {
+    "action": "deny-risk",
+    "split": "dev"
+  },
+  "case-043": {
+    "action": "request-more-info",
+    "split": "locked_test"
+  },
+  "case-044": {
+    "action": "deny-risk",
+    "split": "locked_test"
+  },
+  "case-045": {
+    "action": "deny-risk",
+    "split": "dev"
+  },
+  "case-046": {
+    "action": "deny-risk",
+    "split": "dev"
+  },
+  "case-047": {
+    "action": "deny-risk",
+    "split": "dev"
+  },
+  "case-048": {
+    "action": "deny-risk",
+    "split": "locked_test"
+  }
+}
