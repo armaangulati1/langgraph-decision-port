@@ -27,10 +27,25 @@ def labels() -> dict[str, dict]:
 
 
 @lru_cache(maxsize=1)
-def original_agent_decisions() -> dict[str, dict]:
-    """First-party recorded decisions from the original agent's committed runs.
+def original_agent_runs() -> tuple[dict, ...]:
+    """The redacted run records the parity comparison is computed from.
 
-    Extracted from the original repo's data/runs/eval/{locked_test,dev}
-    agent_runs.jsonl. Used for the zero-cost live-parity comparison.
+    One record per case, carrying the model name, run timestamps, split, token
+    usage and the recorded decision. See `data/provenance/README.md` for exactly
+    which fields were kept and which were dropped.
     """
-    return json.loads((_DATA / "original_agent_decisions.json").read_text())
+    path = _DATA / "provenance" / "original_agent_runs.redacted.jsonl"
+    return tuple(json.loads(line) for line in path.read_text().splitlines() if line.strip())
+
+
+@lru_cache(maxsize=1)
+def original_agent_decisions() -> dict[str, dict]:
+    """Recorded decisions, keyed by case id, derived from the run records.
+
+    This is a projection of `original_agent_runs()`, not a separate hand-kept
+    file, so the parity numbers cannot drift away from the evidence behind them.
+    """
+    return {
+        r["case_id"]: {"action": r["decision_action"], "split": r["split"]}
+        for r in original_agent_runs()
+    }

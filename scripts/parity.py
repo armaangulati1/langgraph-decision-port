@@ -1,8 +1,12 @@
-"""Live-parity comparison: LangGraph port vs the original agent's decisions.
+"""Agreement comparison: LangGraph port vs the original agent's recorded decisions.
 
-Uses the original agent's first-party recorded decisions (committed from its
-data/runs/eval logs), so this comparison costs $0 and is fully reproducible.
-Writes results/parity.json.
+Reads the recorded decisions from data/provenance/original_agent_runs.redacted.jsonl,
+so this comparison makes no model calls, costs $0, and is reproducible from the
+committed evidence. See data/provenance/README.md for what that file contains.
+
+Read the output alongside the caveat in the README: the port's rule table was
+transcribed from the same synthetic policy text the cases and labels were built
+from, so there is no held-out split and these are agreement counts, not accuracy.
 """
 
 from __future__ import annotations
@@ -33,9 +37,10 @@ def main() -> None:
         )
 
     n = len(rows)
-    print(f"Port vs labels (ground truth):      {port_vs_label}/{n}")
-    print(f"Port vs original agent (parity):    {port_vs_orig}/{n}")
-    print(f"Original agent vs labels (baseline):{orig_vs_label}/{n}")
+    print("Agreement counts over all 48 cases. NOT accuracy: no held-out split.")
+    print(f"Port vs labels (train == test):     {port_vs_label}/{n}")
+    print(f"Port vs original agent:             {port_vs_orig}/{n}")
+    print(f"Original agent vs labels:           {orig_vs_label}/{n}")
     print("\nDisagreements (port vs original agent):")
     for r in rows:
         if r["port"] != r["original_agent"]:
@@ -48,6 +53,11 @@ def main() -> None:
         json.dumps(
             {
                 "n": n,
+                "caveat": (
+                    "Agreement counts, not accuracy. The port's rule table was "
+                    "transcribed from the same synthetic payer-policy text the "
+                    "cases and labels were generated from, so train == test."
+                ),
                 "port_vs_label": port_vs_label,
                 "port_vs_original_agent": port_vs_orig,
                 "original_agent_vs_label": orig_vs_label,
