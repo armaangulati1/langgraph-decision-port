@@ -164,7 +164,7 @@ gold label.
 | comparison | agreement | what it is |
 |---|---|---|
 | Port vs gold labels | 47 / 48 (97.9%) | train == test; a regression test on `policy.py` |
-| Port vs original agent's recorded runs | 44 / 48 (91.7%) | how often an LLM agent lands where its own stated rule would |
+| Port vs original agent's recorded runs | 44 / 48 (91.7%) | two systems given the same policy text, landing on the same action |
 | Original agent vs gold labels | 45 / 48 (93.8%) | same train == test caveat; the labels encode the same rules |
 
 None of these three numbers is a held-out accuracy figure, and the port being
