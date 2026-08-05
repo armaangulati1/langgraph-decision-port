@@ -6,9 +6,17 @@ LLM extractor plus a deterministic guardrail. Here the *whole* path is
 deterministic: a regex extractor pulls structured values out of the (structured,
 synthetic) clinical note, and a rule table decides the outcome. No API calls.
 
-The three payer policies below are transcribed from the synthetic case files'
-`payer_policy.rules` text. They are demonstration policies, not any real payer's
-criteria.
+The three payer policies below are transcribed by hand from the synthetic case
+files' `payer_policy.rules` text. They are demonstration policies, not any real
+payer's criteria.
+
+That transcription is why the label-agreement number in the README is reported
+as agreement and not as accuracy. The cases were generated from these same
+rules, the labels restate the same numeric comparisons, and this table encodes
+them a third time, so there is no held-out split anywhere. A rule engine
+transcribed from the rules scores near 100% on cases generated from those rules
+by construction. The number is a transcription-fidelity check on this module,
+which is a useful regression test and is not evidence about clinical accuracy.
 """
 
 from __future__ import annotations

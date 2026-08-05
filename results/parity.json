@@ -1,5 +1,6 @@
 {
   "n": 48,
+  "caveat": "Agreement counts, not accuracy. The port's rule table was transcribed from the same synthetic payer-policy text the cases and labels were generated from, so train == test.",
   "port_vs_label": 47,
   "port_vs_original_agent": 44,
   "original_agent_vs_label": 45,

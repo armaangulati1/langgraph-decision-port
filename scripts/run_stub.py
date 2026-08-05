@@ -29,6 +29,10 @@ def main() -> None:
     for r in rows:
         print(f"{r['case_id']:<10}{r['port']:<20}{r['label']:<20}{'OK' if r['match'] else 'X'}")
     print(f"\nStub port vs labels: {correct}/{len(rows)}")
+    print(
+        "Agreement, not accuracy: the rule table was transcribed from the same "
+        "synthetic policy text these cases and labels came from (train == test)."
+    )
 
     RESULTS.mkdir(exist_ok=True)
     (RESULTS / "stub_outcomes.json").write_text(
