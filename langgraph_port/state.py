@@ -1,8 +1,15 @@
 """Typed graph state and Pydantic decision schema for the prior-auth port.
 
-LangGraph channels are declared with a TypedDict (`CaseState`). The final
-structured decision is validated with a Pydantic model (`Decision`) so the port
-carries the same schema discipline as the original agent.
+LangGraph channels are declared with a TypedDict (`CaseState`). Two Pydantic
+models carry the schema discipline:
+
+* `Decision` is what the graph produces. It is written into the `decision`
+  channel, so every node after `decide` reads a validated object rather than a
+  loose bag of strings.
+* `ReviewDecision` is what a human sends back through `Command(resume=...)`. It
+  exists because the approval gate is the system's only untrusted input.
+
+Requires Python 3.11 or newer (`enum.StrEnum`).
 """
 
 from __future__ import annotations
@@ -10,7 +17,7 @@ from __future__ import annotations
 from enum import StrEnum
 from typing import Any, TypedDict
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, ValidationError
 
 
 class DecisionAction(StrEnum):
@@ -35,6 +42,34 @@ class Decision(BaseModel):
     )
 
 
+class ReviewDecision(BaseModel):
+    """A human reviewer's verdict, arriving through `Command(resume=...)`.
+
+    The approval gate is the only place where data from outside the system
+    enters graph state, so it is validated rather than duck-typed. A bare
+    `Command(resume=True)` fails here with a readable error instead of an
+    AttributeError inside the node.
+    """
+
+    approved: bool
+    reviewer: str = Field(default="unknown", min_length=1)
+
+    @classmethod
+    def from_resume(cls, payload: Any) -> ReviewDecision:
+        if not isinstance(payload, dict):
+            raise ValidationError.from_exception_data(
+                "ReviewDecision",
+                [
+                    {
+                        "type": "dict_type",
+                        "loc": ("resume",),
+                        "input": payload,
+                    }
+                ],
+            )
+        return cls.model_validate(payload)
+
+
 class CaseState(TypedDict, total=False):
     """Mutable state threaded through the LangGraph nodes."""
 
@@ -47,7 +82,10 @@ class CaseState(TypedDict, total=False):
     extracted: dict[str, float | bool | None]
     missing_fields: list[str]
     failing_fields: list[str]
-    # Decision outputs.
+    # Decision outputs. `decision` is the validated object every downstream node
+    # reads; the flat fields alongside it are the convenience projection used by
+    # the scripts and the interrupt payload.
+    decision: Decision
     action: str
     confidence: float
     rationale: str

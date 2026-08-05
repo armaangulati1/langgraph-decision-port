@@ -9,3 +9,6 @@ __pycache__/
 !.env.example
 .DS_Store
 .cache/
+# Checkpoint databases written by sqlite_checkpointer() during demos.
+*.sqlite
+*.sqlite-journal

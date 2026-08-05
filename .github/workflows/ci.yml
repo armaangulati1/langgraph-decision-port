@@ -7,17 +7,33 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        # 3.11 is the floor (langgraph_port/state.py uses enum.StrEnum).
+        python-version: ["3.11", "3.12"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          python-version: ${{ matrix.python-version }}
       - name: Install
-        # Stub mode needs no API keys and no model downloads: only langgraph +
-        # pydantic + test tooling. The live-parity script uses committed recorded
-        # decisions, so CI never makes a network call to a model provider.
-        run: pip install langgraph pydantic pytest ruff
+        # Stub mode needs no API keys and no model downloads. The comparison
+        # against the original agent reads committed run records, so CI never
+        # makes a network call to a model provider. This is the same one-line
+        # install the README's Reproduce block tells a reader to run.
+        run: python -m pip install -e ".[dev]"
       - name: Ruff
         run: ruff check langgraph_port scripts tests conftest.py
       - name: Pytest (stub mode)
         run: pytest -q
+      - name: Pytest (strict checkpoint serialization)
+        # The graph puts a Pydantic model in state, so it has to keep working
+        # when LangGraph refuses to deserialize project types it was not told
+        # about.
+        env:
+          LANGGRAPH_STRICT_MSGPACK: "true"
+        run: pytest -q
+      - name: Scripts run offline
+        run: |
+          PYTHONPATH=. python scripts/run_stub.py
+          PYTHONPATH=. python scripts/parity.py
